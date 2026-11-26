@@ -32,8 +32,8 @@
     </div>
 
     <!-- ───────── Robot: follows your cursor, click it to cycle through its states ───────── -->
-    <button class="stage" type="button" data-state="watch" aria-label="The robot is watching you. Click its face to make it smile.">
-      <span class="bubble" aria-hidden="true"><span class="b-kicker">Hi</span><span class="b-text">Tap my face</span></span>
+    <button class="stage" type="button" data-state="watch" aria-label="The robot is watching you. Click it to see its next state.">
+      <span class="bubble" aria-hidden="true"><span class="b-kicker">Hi</span><span class="b-text">Tap me</span></span>
       <svg id="robot" viewBox="0 0 800 560" focusable="false" aria-hidden="true">
         <defs>
           <!-- amber paint -->
@@ -157,7 +157,7 @@
     <section data-view="robots" hidden>
       <p class="kicker">The robots</p>
       <h2>Every Claude Code session is a robot at a desk.</h2>
-      <p>Its face tells you what it’s doing. Pick a state, or use the robot button in the dock to cycle through them.</p>
+      <p>Its face tells you what it’s doing. Pick a state, or click the robot to cycle through them.</p>
       <ul class="states">
         <li data-s="working"><button type="button" data-set-state="working"><b>Working</b> typing, with the live tool call above its head</button></li>
         <li data-s="needs"><button type="button" data-set-state="needs"><b>Needs you</b> stands up and waves with a red !</button></li>
@@ -211,9 +211,6 @@
 
   <!-- ───────── Dock ───────── -->
   <div class="dock">
-    <button class="dock-btn" type="button" data-cycle aria-label="Show the robot's next state" title="Next state">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect class="o" x="5.5" y="6.5" width="21" height="19" rx="7"/><rect class="o" x="2.6" y="13" width="2.4" height="6" rx="1.2"/><rect class="o" x="27" y="13" width="2.4" height="6" rx="1.2"/><rect class="f" x="11.2" y="11.5" width="3.2" height="7" rx="1.6"/><rect class="f" x="17.6" y="11.5" width="3.2" height="7" rx="1.6"/></svg>
-    </button>
     <button class="dock-btn" type="button" data-open="menu" aria-controls="panel" aria-expanded="false" aria-label="Menu">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path class="o" d="M9 13.5h14M9 18.5h14"/></svg>
     </button>

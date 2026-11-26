@@ -62,20 +62,13 @@
     } else {
       bubble.classList.remove('show');
     }
-    stage.setAttribute('aria-label', canSmile() ? `The robot is ${s.label}. Click its face to make it smile.` : `The robot is ${s.label}.`);
+    stage.setAttribute('aria-label', `The robot is ${s.label}. Click it to see its next state.`);
     live.textContent = `Robot: ${s.label}`;
     stateButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setState === next)));
   }
 
-  // Only smiles when it isn't busy, asking for approval or asleep.
-  function canSmile() { return state === 'watch' || state === 'turn'; }
-
-  // Clicking the robot makes it smile; the robot button in the dock cycles its state.
+  // Clicking the robot cycles through its states.
   stage.addEventListener('click', () => {
-    hideHint();
-    robot?.happy();
-  });
-  document.querySelector('[data-cycle]').addEventListener('click', () => {
     hideHint();
     setState(ORDER[(ORDER.indexOf(state) + 1) % ORDER.length]);
   });
@@ -140,7 +133,7 @@
 
   document.addEventListener('click', (e) => {
     if (!current) return;
-    if (panel.contains(e.target) || e.target.closest('[data-open], [data-demo], [data-cycle], .stage')) return;
+    if (panel.contains(e.target) || e.target.closest('[data-open], [data-demo], .stage')) return;
     closePanel();
   });
   document.addEventListener('keydown', (e) => {
